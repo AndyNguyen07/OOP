@@ -1,6 +1,46 @@
-namespace MathManager
+namespace OOP.KHTN2012
 {
-    /*public class PhanSo
+    public static class KHTN2012
+    {
+        public static void Run()
+        {
+            Console.WriteLine("Bài Tập OOP KHTN 2012");
+
+            //Bài 1 : Phân Số
+            Console.WriteLine("\nBÀI TẬP PHÂN SỐ");
+            PhanSo a = new PhanSo(1, 3);
+            PhanSo c;
+            int b = -8;
+            c = a + new PhanSo(b);
+            Console.WriteLine($"c = {a} + {b} = {c}"); 
+            ++c;
+            Console.WriteLine($"Sau khi ++c: {c}");
+
+            //Bài 2: Number
+            Console.WriteLine("\nBÀI TẬP LỚP NUMBER");
+            var numbers = new List<Number>();
+            numbers.Add(new Integer {A = 100});
+            numbers.Add(new Fraction {Nominator = 1, Denominator = 2});
+            foreach (var number in numbers)
+            {
+                number.Print();
+            }
+
+            //Bài 3: Calculus
+            Console.WriteLine("\nBÀI TẬP ĐẠO HÀM");
+            double x = 0;
+            double y1 = Calculus.DeriveProduct(Sin.Instance, Cos.Instance, x);
+            double y2 = Calculus.DeriveQuotient(Sin.Instance, Cos.Instance, x);
+            double y3 = Calculus.DeriveSum(Sin.Instance, Cos.Instance, x);
+            double y4 = Calculus.DeriveCompositeFunction(Sin.Instance, Cos.Instance, x);
+
+            Console.WriteLine($"Product Derivative of {x} is : {y1}");
+            Console.WriteLine($"Quotient Derivative of {x} is {y2}");
+            Console.WriteLine($"Sum Derivative of {x} is {y3}");
+            Console.WriteLine($"Composite Function Derivative of {x} is {y4}");
+        }
+    }
+    public class PhanSo
     {
         private int _tu;
         private int _mau;
@@ -99,7 +139,7 @@ namespace MathManager
         {
             Console.WriteLine($"Fraction: {Nominator}/{Denominator}");
         }
-    }*/
+    }
 
     public abstract class Function
     {

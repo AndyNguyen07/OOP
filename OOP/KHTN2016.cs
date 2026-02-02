@@ -3,10 +3,37 @@ using System.IO.Pipes;
 using System.Reflection.Emit;
 using Microsoft.VisualBasic;
 
-namespace K2016
+namespace OOP.KHTN2016
 {
+    public static class KHTN2016
+    {
+        public static void Run()
+        {
+            Console.WriteLine("\nBài Tập KHTN 2016");
+
+            //Bài 1: Bài tập Shape
+            Ellipse ellipse = new Ellipse(2.0f / 3.0f, 6.0f);
+            Shape shape = ellipse;
+            shape.Scale(1.0f / 2.0f);
+            
+            if (shape is Ellipse ellipse1)
+            {
+                ellipse1.Scale(3.0f, 1.0f/3.0f);
+            }
+            
+            Console.WriteLine($"Ellipse Description: {ellipse.Description()}");
+            Console.WriteLine($"Area: {ellipse.Area()}");
+            Console.WriteLine($"Implementation: {ellipse.ImplementationType().Name}");
+
+            //Bài 2: Quản Lý Bệnh Nhân
+            Console.WriteLine("\n 2. Quản lý viện phí bệnh nhân");
+            Manager medicalManager = new Manager();
+            medicalManager.LoadFromFile("nhatky.txt");
+            Console.WriteLine("-------------------------------------------\n");
+        }
+    }
     // Câu 1
-    /*public abstract class Shape
+    public abstract class Shape
     {
         //Constructor
         public Shape()
@@ -111,7 +138,7 @@ namespace K2016
         {
             return typeof(Ellipse);
         }
-    }*/
+    }
 
     // Câu 2
     public class LogHoatDong
